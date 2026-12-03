@@ -11,10 +11,14 @@ ENTRY = (
 
 
 def main() -> int:
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if not output_dir:
+        output_dir = "/output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="") as f:
+    with open(
+        path, "w", encoding="utf-8", newline=""
+    ) as f:
         f.write(ENTRY)
     return 0
 
